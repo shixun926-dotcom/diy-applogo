@@ -2,17 +2,17 @@
 
 <img src="android/pack_logo.png" width="116" height="116" alt="文和图标包" style="border-radius: 26px;" />
 
-# 🐱 文和图标包 · WenHeIconPack
+# 🐱 文和图标包 · diy-applogo
 
 **专为 ColorOS 打造的本地相册 DIY 图标包工具**  
 *选图、裁剪、打包、签名、换图标 —— 全程手机本地完成，无需电脑、无需 Root、零网络权限*
 
-[![Latest Release](https://img.shields.io/github/v/release/shixun926-dotcom/WenHeIconPack?label=%E4%B8%8B%E8%BD%BD%E6%9C%80%E6%96%B0%E7%89%88&color=345DF5&style=for-the-badge)](https://github.com/shixun926-dotcom/WenHeIconPack/releases/latest)
+[![Latest Release](https://img.shields.io/github/v/release/shixun926-dotcom/diy-applogo?label=%E4%B8%8B%E8%BD%BD%E6%9C%80%E6%96%B0%E7%89%88&color=345DF5&style=for-the-badge)](https://github.com/shixun926-dotcom/diy-applogo/releases/latest)
 [![Platform](https://img.shields.io/badge/ColorOS_16.0.1%2B-Android_13--16-18BA7D?style=for-the-badge)](#)
 [![Capacity](https://img.shields.io/badge/%E5%9B%BE%E6%A0%87%E4%B8%8A%E9%99%90-128%20%E6%9E%9A-FF8A3D?style=for-the-badge)](#)
 [![Privacy](https://img.shields.io/badge/%E9%9A%90%E7%A7%81%E4%BF%9D%E6%8A%A4-%E9%9B%B6%E7%BD%91%E7%BB%9C%E6%9D%83%E9%99%90-6C5CE7?style=for-the-badge)](#)
 
-[📦 下载最新 APK](https://github.com/shixun926-dotcom/WenHeIconPack/releases/latest) · [📱 手机端 3 步上手](#-手机端-3-步上手) · [✨ 核心亮点](#-核心亮点) · [💻 电脑端「文和工坊」](#-电脑制作工具文和工坊) · [🛠️ 源码构建](#️-从源码构建与开发) · [❓ 常见问题](#-常见问题排查)
+[📦 下载最新 APK](https://github.com/shixun926-dotcom/diy-applogo/releases/latest) · [📱 手机端 3 步上手](#-手机端-3-步上手) · [✨ 核心亮点](#-核心亮点) · [💻 电脑端「文和工坊」](#-电脑制作工具文和工坊) · [🛠️ 源码构建](#️-从源码构建与开发) · [❓ 常见问题](#-常见问题排查)
 
 </div>
 
@@ -52,7 +52,7 @@ flowchart LR
 > 适用环境：**Android 13 及以上**（目标 API 36），面向支持第三方图标包的 **ColorOS 16.0.1+** 及同源系统桌面。
 
 ### 第 1 步：下载并安装「文和图标包」
-前往 **[Releases 页面](https://github.com/shixun926-dotcom/WenHeIconPack/releases/latest)** 下载最新 **`文和图标包.apk`**（仅约 2.2 MB），在手机上点击安装并打开。
+前往 **[Releases 页面](https://github.com/shixun926-dotcom/diy-applogo/releases/latest)** 下载最新 **`文和图标包.apk`**（仅约 2.2 MB），在手机上点击安装并打开。
 
 ### 第 2 步：选图裁剪并生成「文和相册」
 1. 点击 **「＋ 从相册选择」**，挑选喜欢的图片。
@@ -97,7 +97,7 @@ flowchart LR
 ### 目录结构
 
 ```text
-WenHeIconPack/
+diy-applogo/
 ├── mobile/
 │   ├── app/                # 手机端原生 Android 界面、相册裁剪、手势与安装交互
 │   ├── core/               # 手机端本地打包引擎（二进制 ResXMLTree 编码、APK 组装与签名）
