@@ -2,7 +2,7 @@
 
 <img src="android/pack_logo.png" width="116" height="116" alt="文和图标包" style="border-radius: 26px;" />
 
-# 🐱 文和图标包 · diy-applogo
+#  文和图标包 · diy-applogo
 
 **专为 ColorOS 打造的本地相册 DIY 图标包工具**  
 *选图、裁剪、打包、签名、换图标 —— 全程手机本地完成，无需电脑、无需 Root、零网络权限*
