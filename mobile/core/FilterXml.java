@@ -10,13 +10,13 @@ import java.util.List;
  * Only component and image strings are dynamic. All other resources are compiled by AAPT2.
  */
 final class FilterXml {
-    private static void node(ByteBuffer b, int type, int size, int name) {
+    private static void node(ByteBuffer b, int type, int size, int line, int name) {
         b.putShort((short) type).putShort((short)16).putInt(size);
-        b.putInt(1).putInt(-1).putInt(-1).putInt(name);
+        b.putInt(line).putInt(-1).putInt(-1).putInt(name);
     }
 
-    private static void start(ByteBuffer b, int name, int attributes) {
-        node(b,0x102,36+attributes*20,name);
+    private static void start(ByteBuffer b, int line, int name, int attributes) {
+        node(b,0x102,36+attributes*20,line,name);
         b.putShort((short)20).putShort((short)20).putShort((short)attributes);
         b.putShort((short)0).putInt(0);
     }
@@ -30,7 +30,7 @@ final class FilterXml {
         List<String> pool = new ArrayList<>(Arrays.asList("resources","item","component","drawable"));
         for (int i=0; i<targets.size(); i++) {
             pool.add(targets.get(i));
-            pool.add("icon_" + i);
+            pool.add(PackWriter.iconName(i));
         }
         ByteBuffer b = ByteBuffer.allocate(1024 + targets.size()*2200).order(ByteOrder.LITTLE_ENDIAN);
         b.putInt(0x00080003).putInt(0);
@@ -47,14 +47,15 @@ final class FilterXml {
         while (b.position()%4!=0) b.put((byte)0);
         b.putInt(block+4,b.position()-block);
         b.putInt(0x00080180).putInt(8);
-        start(b,0,0);
+        start(b,2,0,0);
         for (int i=0; i<targets.size(); i++) {
-            start(b,1,2);
+            int line = 3 + i;
+            start(b,line,1,2);
             attr(b,2,4+i*2);
             attr(b,3,5+i*2);
-            node(b,0x103,24,1);
+            node(b,0x103,24,line,1);
         }
-        node(b,0x103,24,0);
+        node(b,0x103,24,3+targets.size(),0);
         b.putInt(4,b.position());
         return Arrays.copyOf(b.array(), b.position());
     }

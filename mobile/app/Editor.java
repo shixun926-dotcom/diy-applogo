@@ -137,7 +137,7 @@ final class Editor {
         for (ResolveInfo info:launchers) {
             if (info.activityInfo==null) continue;
             String pkg=info.activityInfo.packageName;
-            if (pkg.equals(c.getPackageName()) || pkg.equals(PackWriter.ALBUM)) continue;
+            if (pkg.equals(c.getPackageName()) || pkg.equals(PackWriter.ALBUM) || "app.iconforge.album".equals(pkg)) continue;
             App app=new App();
             CharSequence rawLabel=info.loadLabel(pm);
             app.label=(rawLabel==null?pkg:rawLabel.toString()).replace('\n',' ').replace('\r',' ').trim();

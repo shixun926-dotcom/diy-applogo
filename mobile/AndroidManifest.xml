@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.iconforge.studio"
-    android:versionCode="3" android:versionName="1.2.0">
+    android:versionCode="5" android:versionName="1.2.2">
     <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="36"/>
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
     <queries>
@@ -7,6 +7,7 @@
             <action android:name="android.intent.action.MAIN"/>
             <category android:name="android.intent.category.LAUNCHER"/>
         </intent>
+        <package android:name="app.wenhe.album"/>
         <package android:name="app.iconforge.album"/>
     </queries>
     <application android:allowBackup="false" android:label="@string/app_name"

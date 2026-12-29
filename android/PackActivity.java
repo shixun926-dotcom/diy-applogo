@@ -36,6 +36,24 @@ public final class PackActivity extends Activity {
         return view;
     }
 
+    private Bitmap decodeIcon(int id, int maxSide) {
+        BitmapFactory.Options bounds = new BitmapFactory.Options();
+        bounds.inJustDecodeBounds = true;
+        BitmapFactory.decodeResource(getResources(), id, bounds);
+        int sample = 1;
+        int longest = Math.max(bounds.outWidth, bounds.outHeight);
+        while (longest / (sample * 2) >= maxSide) sample *= 2;
+        BitmapFactory.Options opts = new BitmapFactory.Options();
+        opts.inSampleSize = sample;
+        Bitmap bmp = BitmapFactory.decodeResource(getResources(), id, opts);
+        if (bmp != null && Math.max(bmp.getWidth(), bmp.getHeight()) > maxSide) {
+            Bitmap scaled = Bitmap.createScaledBitmap(bmp, maxSide, maxSide, true);
+            if (scaled != bmp) bmp.recycle();
+            bmp = scaled;
+        }
+        return bmp;
+    }
+
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         ArrayList<String> labels = new ArrayList<>();
@@ -70,7 +88,7 @@ public final class PackActivity extends Activity {
         String action = launchIntent == null ? null : launchIntent.getAction();
         boolean picking = getCallingActivity() != null && action != null
                 && (action.endsWith(".ACTION_PICK_ICON") || action.equals("com.novalauncher.THEME"));
-        boolean album = "app.iconforge.album".equals(getPackageName());
+        boolean album = "app.wenhe.album".equals(getPackageName()) || "app.iconforge.album".equals(getPackageName());
         TextView guide = text(picking ? "点选一枚图标" :
                 album ? "长按桌面应用，选择「编辑」，点击图标后切换到「文和相册」，选中照片并保存。入口因系统桌面版本而异。" :
                 "长按桌面空白处，进入「图标」，选择「" + getTitle() +
@@ -111,15 +129,15 @@ public final class PackActivity extends Activity {
                 row.setPadding(0, dp(18), 0, 0);
                 content.addView(row);
             }
-            final int id = getResources().getIdentifier("icon_" + i, "drawable", getPackageName());
+            int id = getResources().getIdentifier(String.format(java.util.Locale.US, "icon_%03d", i), "drawable", getPackageName());
+            if (id == 0) id = getResources().getIdentifier("icon_" + i, "drawable", getPackageName());
+            final int iconId = id;
             LinearLayout cell = new LinearLayout(this);
             cell.setGravity(Gravity.CENTER_HORIZONTAL);
             cell.setOrientation(LinearLayout.VERTICAL);
             ImageView image = new ImageView(this);
-            BitmapFactory.Options previewOptions = new BitmapFactory.Options();
-            previewOptions.inSampleSize = 4;
-            if (id != 0) {
-                Bitmap preview = BitmapFactory.decodeResource(getResources(), id, previewOptions);
+            if (iconId != 0) {
+                Bitmap preview = decodeIcon(iconId, dp(54) * 2);
                 if (preview != null) image.setImageBitmap(preview);
             }
             cell.addView(image, dp(54), dp(54));
@@ -128,10 +146,8 @@ public final class PackActivity extends Activity {
             name.setSingleLine(true);
             name.setEllipsize(android.text.TextUtils.TruncateAt.END);
             cell.addView(name);
-            if (picking && id != 0) cell.setOnClickListener(v -> {
-                BitmapFactory.Options pickOptions = new BitmapFactory.Options();
-                pickOptions.inSampleSize = 2;
-                Bitmap icon = BitmapFactory.decodeResource(getResources(), id, pickOptions);
+            if (picking && iconId != 0) cell.setOnClickListener(v -> {
+                Bitmap icon = decodeIcon(iconId, 192);
                 if (icon != null) {
                     setResult(RESULT_OK, new Intent().putExtra(Intent.EXTRA_SHORTCUT_ICON, icon).putExtra("icon", icon));
                     finish();

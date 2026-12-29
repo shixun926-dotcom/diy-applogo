@@ -14,7 +14,7 @@ public class PackTest {
         KeyStore store = KeyStore.getInstance("PKCS12");
         char[] password = System.getenv("PACK_STORE_PASS").toCharArray();
         try (InputStream in = new FileInputStream(args[1])) { store.load(in,password); }
-        for (int count : new int[]{1,3,PackWriter.LIMIT}) {
+        for (int count : new int[]{1,3,12,PackWriter.LIMIT}) {
             List<String> targets = new ArrayList<>(), labels = new ArrayList<>();
             for (int i=0; i<count; i++) {
                 labels.add("照片 " + i);
@@ -25,8 +25,9 @@ public class PackTest {
                  InputStream dex = new FileInputStream(new File(args[0],"viewer.bin"));
                  InputStream logo = new FileInputStream(new File(args[0],"logo.bin"))) {
                 PackWriter.build(template,dex,logo,new File("temp.apk"), output,count+1,targets,labels,i -> {
-                    BufferedImage image = new BufferedImage(432,432, BufferedImage.TYPE_INT_ARGB);
+                    BufferedImage image = new BufferedImage(192,192, BufferedImage.TYPE_INT_ARGB);
                     image.setRGB(0,0,0xff00ab00+i);
+                    image.setRGB(191,191,0xff112200+i);
                     ByteArrayOutputStream out = new ByteArrayOutputStream();
                     ImageIO.write(image,"png",out);
                     return out.toByteArray();
@@ -38,10 +39,11 @@ public class PackTest {
                     .filter(e -> e.getName().endsWith("/pack_logo.png")).findFirst().get()));
                 if (packLogo.getWidth()!=432 || packLogo.getHeight()!=432) throw new AssertionError();
                 for (int i=0; i<count; i++) {
-                    String tail = "/icon_" + i + ".png";
+                    String tail = "/" + PackWriter.iconName(i) + ".png";
                     BufferedImage image = ImageIO.read(apk.getInputStream(apk.stream()
                         .filter(e -> e.getName().endsWith(tail)).findFirst().get()));
-                    if (image.getRGB(0,0)!=0xff00ab00+i || image.getWidth()!=432) throw new AssertionError();
+                    if (image.getRGB(0,0)!=0xff00ab00+i || image.getRGB(191,191)!=0xff112200+i
+                        || image.getWidth()!=192 || image.getHeight()!=192) throw new AssertionError();
                 }
             }
         }

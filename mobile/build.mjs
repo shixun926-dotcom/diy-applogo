@@ -44,7 +44,7 @@ async function templates() {
   await copyFile(join(classes,'classes.dex'),join(assets,'viewer.bin'));
   await copyFile(logo,join(assets,'logo.bin'));
   await writeFile(join(work,'album.xml'),manifest({
-    packageId:'app.iconforge.album',name:'文和相册',version:'1.0',code:0x36412e5a
+    packageId:'app.wenhe.album',name:'文和相册',version:'1.0.0000',code:0x36412e5a
   }));
   // AAPT2 compiles one table per count so no empty cells end up in ColorOS's icon picker.
   // Use a 1x1 placeholder for pack_logo.png inside each template; PackWriter injects logo.bin once at build time.
@@ -54,9 +54,9 @@ async function templates() {
     while (cursor<max) {
       const n = ++cursor;
       const d = join(work,'n'+n);
-      for (const name of ['assets','res/values','res/drawable-nodpi','res/xml']) await mkdir(join(d,name),{recursive:true});
-      const map = mappings(Array.from({length:n},(_,i)=>({pkg:'app.iconforge.album',
-        activities:['app.iconforge.album.Photo'+i],label:'Photo'})));
+      for (const name of ['assets','res/values','res/drawable-nodpi','res/drawable-xxhdpi','res/xml']) await mkdir(join(d,name),{recursive:true});
+      const map = mappings(Array.from({length:n},(_,i)=>({pkg:'app.wenhe.icon'+i,
+        activities:['app.wenhe.icon'+i+'.Main'],label:'Photo'})), { pad: 3, themeSlots: max });
       await writeFile(join(d,'res/drawable-nodpi/pack_logo.png'),blank);
       await writeFile(join(d,'res/values/strings.xml'),
         '<resources><string name="app_name">文和相册</string><string name="theme_title">文和相册</string></resources>');
@@ -64,7 +64,7 @@ async function templates() {
       for (const name of ['drawable','appfilter']) for (const folder of ['assets','res/xml']) {
         await writeFile(join(d,folder,name+'.xml'),map[name]);
       }
-      for (let i=0;i<n;i++) await writeFile(join(d,'res/drawable-nodpi/icon_'+i+'.png'),blank);
+      for (let i=0;i<n;i++) await writeFile(join(d,'res/drawable-xxhdpi/icon_'+String(i).padStart(3,'0')+'.png'),blank);
       await run('编译图标模板',tools.aapt2,['compile','--dir','res','--no-crunch','-o','resources.zip'],d);
       await run('生成图标模板',tools.aapt2,['link','-I',tools.jar,'--manifest',join(work,'album.xml'),
         '-A','assets','-o',join(assets,n+'.bin'),'resources.zip'],d);
@@ -145,15 +145,24 @@ async function test(assets,key) {
   await javac(dir,[...await src('core'),...await src('test')],[vendor]);
   await run('测试手机打包逻辑',tools.java,['-cp',[dir,vendor].join(delimiter),'studio.photo.PackTest',
     assets,key.store],work,{env:{...process.env,PACK_STORE_PASS:key.password}});
-  for (const n of [1,3,max]) {
+  for (const n of [1,3,12,max]) {
     const apk = join(work,'album'+n+'.apk');
-    const info = await inspect(apk,'app.iconforge.album');
+    const info = await inspect(apk,'app.wenhe.album');
     const xml = await run('检查入口映射',tools.aapt2,['dump','xmltree',apk,'--file','res/xml/appfilter.xml']);
     const list = await run('检查图标清单',tools.aapt2,['dump','xmltree',apk,'--file','res/xml/drawable.xml']);
-    if (!info.includes("versionCode='"+(n+1)+"'") || !info.includes("application-label:'文和相册'") ||
+    const resDump = await run('检查资源表',tools.aapt2,['dump','resources',apk]);
+    const entries = await run('检查文件列表',tools.aapt,['list',apk]);
+    const verName = '1.0.' + String(n+1).padStart(4,'0');
+    if (!info.includes("versionCode='"+(n+1)+"'") || !info.includes("versionName='"+verName+"'") ||
+        !info.includes("application-label:'文和相册'") ||
+        !entries.includes('res/drawable-xxhdpi-v4/icon_000.png') ||
+        !resDump.includes('array/theme_iconpack') || !resDump.includes('icon_127') ||
         !xml.includes('com.tencent.mm/com.tencent.mm.ui.LauncherUI') ||
+        !xml.includes('drawable="icon_000"') ||
+        xml.includes('app.iconforge.album/app.iconforge.album.Photo') ||
+        (n > 1 && !xml.includes('app.wenhe.icon1/app.wenhe.icon1.Main')) ||
         xml.split('E: item').length!==n+1 || !list.includes('E: category') || list.split('E: item').length!==n+1) throw Error('模板验证失败 '+n);
-    console.log('通过 '+n+' 个图标的 APK 签名、版本、映射、列表及对齐检查');
+    console.log('通过 '+n+' 个图标的 APK 签名、版本('+verName+')、128槽位缓存保护、映射及对齐检查');
   }
 }
 try {
