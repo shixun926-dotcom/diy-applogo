@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "name": "文和示例",
+  "packageId": "io.local.iconpack.sample",
+  "version": "1.0.0",
+  "code": 2,
+  "icons": [
+    {
+      "label": "微信",
+      "pkg": "com.tencent.mm",
+      "activities": [
+        "com.tencent.mm.ui.LauncherUI"
+      ],
+      "scale": 100,
+      "radius": 24,
+      "color": "transparent",
+      "source": null
+    },
+    {
+      "label": "QQ",
+      "pkg": "com.tencent.mobileqq",
+      "activities": [
+        "com.tencent.mobileqq.activity.SplashActivity"
+      ],
+      "scale": 100,
+      "radius": 24,
+      "color": "transparent",
+      "source": null
+    },
+    {
+      "label": "支付宝",
+      "pkg": "com.eg.android.AlipayGphone",
+      "activities": [
+        "com.eg.android.AlipayGphone.AlipayLogin",
+        "com.alipay.mobile.quinox.LauncherActivity"
+      ],
+      "scale": 100,
+      "radius": 24,
+      "color": "transparent",
+      "source": null
+    },
+    {
+      "label": "抖音",
+      "pkg": "com.ss.android.ugc.aweme",
+      "activities": [
+        "com.ss.android.ugc.aweme.splash.SplashActivity",
+        "com.ss.android.ugc.aweme.main.MainActivity"
+      ],
+      "scale": 100,
+      "radius": 24,
+      "color": "transparent",
+      "source": null
+    },
+    {
+      "label": "哔哩哔哩",
+      "pkg": "tv.danmaku.bili",
+      "activities": [
+        "tv.danmaku.bili.ui.splash.SplashActivity",
+        "tv.danmaku.bili.MainActivityV2"
+      ],
+      "scale": 100,
+      "radius": 24,
+      "color": "transparent",
+      "source": null
+    },
+    {
+      "label": "网易云音乐",
+      "pkg": "com.netease.cloudmusic",
+      "activities": [
+        "com.netease.cloudmusic.activity.LoadingActivity"
+      ],
+      "scale": 100,
+      "radius": 24,
+      "color": "transparent",
+      "source": null
+    },
+    {
+      "label": "淘宝",
+      "pkg": "com.taobao.taobao",
+      "activities": [
+        "com.taobao.tao.welcome.Welcome"
+      ],
+      "scale": 100,
+      "radius": 24,
+      "color": "transparent",
+      "source": null
+    },
+    {
+      "label": "高德地图",
+      "pkg": "com.autonavi.minimap",
+      "activities": [
+        "com.autonavi.map.activity.SplashActivity"
+      ],
+      "scale": 100,
+      "radius": 24,
+      "color": "transparent",
+      "source": null
+    }
+  ]
+}

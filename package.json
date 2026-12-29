@@ -1,0 +1,12 @@
+{
+  "name": "wenhe-iconpack",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.15" },
+  "scripts": {
+    "mobile": "node mobile/build.mjs",
+    "start": "node server.mjs",
+    "test": "node --test test/build.test.mjs"
+  }
+}

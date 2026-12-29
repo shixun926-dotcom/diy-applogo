@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>文和工坊 · 文和图标包制作工具</title>
+  <link rel="icon" href="/logo.png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap topbar">
+  <div class="brand"><img src="/logo.png" alt="">文和工坊</div>
+  <span class="os">ColorOS 16.0.1+</span>
+  <div class="spacer"></div>
+  <button class="quiet status" id="status"><i></i><span>检测打包环境</span></button>
+  <span class="divider"></span>
+  <button class="quiet" id="help"><i data-icon="book"></i>使用指南</button>
+  <div class="menu-box">
+    <button class="quiet" id="project" aria-expanded="false"><i data-icon="folder"></i>项目<i data-icon="down"></i></button>
+    <div class="menu" id="menu" hidden>
+      <button id="new"><i data-icon="file"></i>新建空白项目</button>
+      <button id="import"><i data-icon="folder"></i>打开本地项目</button>
+      <button id="save"><i data-icon="save"></i>导出项目文件</button>
+      <button id="match"><i data-icon="phone"></i>匹配手机应用</button>
+      <button id="sample"><i data-icon="grid"></i>载入示例项目</button>
+    </div>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="titlebar">
+    <div class="packinfo">
+      <button id="rename" title="编辑图标包信息"><h1 id="name">文和图标包</h1><i data-icon="pen"></i></button>
+      <div class="meta"><span id="version">v1.0.0</span><b></b><span id="saved" aria-live="polite">正在载入项目</span></div>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn" id="settings"><i data-icon="settings"></i>打包设置</button>
+    <button class="btn primary" id="build"><i data-icon="cube"></i>生成 APK</button>
+  </div>
+  <div class="workspace">
+    <div class="left">
+      <section class="card library">
+        <div class="heading">
+          <h2>应用图标</h2><span class="count" id="count">0</span>
+          <div class="spacer"></div>
+          <label class="search"><i data-icon="search"></i><input type="search" id="search" placeholder="搜索应用" aria-label="搜索已添加应用"></label>
+          <button id="add" class="btn small secondary"><i data-icon="plus"></i>添加应用</button>
+        </div>
+        <div id="grid"></div>
+      </section>
+      <section class="card editor">
+        <div id="noedit" class="empty" hidden>选中一个应用即可编辑图标</div>
+        <div id="editpanel">
+          <div class="heading edit-heading">
+            <h2>编辑图标</h2><span class="divider"></span>
+            <button id="mapping" class="quiet" title="编辑应用名称和启动入口">
+              <strong id="appname"></strong><span id="pkg"></span><i data-icon="pen"></i>
+            </button>
+            <div class="spacer"></div>
+            <button class="quiet" id="reset"><i data-icon="undo"></i>重置</button>
+            <span class="divider"></span>
+            <button class="quiet" id="remove" title="移除应用" aria-label="移除应用"><i data-icon="trash"></i></button>
+          </div>
+          <div class="controls">
+            <button class="drop" id="upload">
+              <span class="up"><i data-icon="upload"></i></span>
+              <span><b>点击上传</b> 或拖入图片</span>
+              <small>支持 PNG、JPG、WebP</small>
+            </button>
+            <div class="options">
+              <label class="range">图标缩放<input id="scale" type="range" min="35" max="180" value="100"><output for="scale"></output></label>
+              <label class="range">圆角大小<input id="radius" type="range" min="0" max="50" value="23"><output for="radius"></output></label>
+              <div class="colors"><span>背景颜色</span><div id="colors"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section class="card preview">
+      <div class="heading"><h2>桌面预览</h2><div class="spacer"></div><button class="quiet" id="wall"><i data-icon="image"></i>切换壁纸</button></div>
+      <div class="stage">
+        <div class="phone">
+          <div id="screen" class="screen">
+            <div class="bar"><span id="clock-small"></span><span class="camera"></span>
+              <svg viewBox="0 0 54 12" fill="currentColor" aria-hidden="true">
+                <path d="M0 10V8H2V10ZM3 10V6H5V10ZM6 10V4H8V10ZM9 10V2H11V10ZM14 4Q21 -2 28 4L26 6Q21 2 16 6ZM17 7Q21 3 25 7L23 9Q21 7 19 9ZM19.4 10Q21 8 22.6 10L21 12Z"/>
+                <rect x="32" y="2" width="19" height="9" rx="3" stroke="currentColor" fill="none"/><rect x="33.5" y="3.4" width="14" height="6" rx="1.5"/><rect x="52" y="5" width="1.5" height="3" rx="0.7"/>
+              </svg>
+            </div>
+            <div class="time" id="clock"></div>
+            <div class="date" id="date"></div>
+            <div id="home"></div>
+            <div class="pagination" id="pages"></div>
+            <div id="dock"></div><div class="gesture"></div>
+          </div>
+        </div>
+      </div>
+      <div class="caption">预览仅供参考，实际效果以系统桌面为准</div>
+    </section>
+  </div>
+</main>
+<input hidden id="picture" type="file" accept="image/png,image/jpeg,image/webp">
+<input hidden id="open-project" type="file" accept=".json">
+<dialog id="modal" aria-labelledby="dialog-title">
+  <div class="dialog-head"><h2 id="dialog-title"></h2><button class="quiet" id="close" aria-label="关闭"><i data-icon="x"></i></button></div>
+  <div id="body"></div>
+  <div id="err" role="alert" hidden></div>
+  <div class="actions" id="actions"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

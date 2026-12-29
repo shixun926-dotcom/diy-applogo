@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 840" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2=".8" y2=".85">
+      <stop stop-color="#3469da"/><stop offset=".32" stop-color="#75b9fe"/><stop offset=".6" stop-color="#d5eaff"/><stop offset="1" stop-color="#668dff"/>
+    </linearGradient>
+    <linearGradient id="silk" x1=".32" y1=".25" x2=".72" y2=".78">
+      <stop stop-color="#a0dfff"/><stop offset=".23" stop-color="#cbeeff"/><stop offset=".42" stop-color="#f5f6ff"/><stop offset=".61" stop-color="#b2afff"/><stop offset="1" stop-color="#526cf6"/>
+    </linearGradient>
+    <linearGradient id="deep" x1=".08" y1=".12" x2=".82" y2=".82">
+      <stop stop-color="#37d3fb"/><stop offset=".32" stop-color="#3596ff"/><stop offset=".65" stop-color="#284de6"/><stop offset=".89" stop-color="#606afc"/><stop offset="1" stop-color="#9687ff"/>
+    </linearGradient>
+    <linearGradient id="vein" x1=".87" y1=".56" x2=".17" y2=".14">
+      <stop stop-color="#3729bc"/><stop offset=".37" stop-color="#476bff"/><stop offset=".63" stop-color="#7acfff"/><stop offset=".75" stop-color="#d9ffff"/><stop offset="1" stop-color="#7fc3ff"/>
+    </linearGradient>
+    <linearGradient id="lilac" x1=".63" y1=".15" x2=".42" y2=".83">
+      <stop stop-color="#f0d4ff"/><stop offset=".3" stop-color="#9994fc"/><stop offset=".58" stop-color="#7162ff"/><stop offset="1" stop-color="#232ebf"/>
+    </linearGradient>
+    <radialGradient id="azure" cx="1" cy="0" r="1">
+      <stop stop-color="#e2faff"/><stop offset=".46" stop-color="#6dd8ff"/><stop offset=".78" stop-color="#5897ff"/><stop offset="1" stop-color="#486cef"/>
+    </radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="fine"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <rect width="400" height="840" fill="url(#sky)"/>
+  <path fill="#8a8cf2" opacity=".75" filter="url(#blur)" d="M-40 349C68 154 347 239 409 27L420-12H-50Z"/>
+  <path fill="url(#silk)" d="M-70 434C10 228 324 341 464 -14L470 800H-20Z"/>
+  <path fill="#fff" opacity=".6" filter="url(#blur)" d="M-10 413C57 296 368 229 441 40C348 301 134 272-10 480Z"/>
+  <path fill="url(#azure)" d="M-30 244C76 500 344 362 452 139V735H-30Z"/>
+  <path fill="url(#deep)" d="M-30 267C116 555 306 475 446 219V900H-30Z"/>
+  <path fill="url(#vein)" d="M-23 331C130 699 264 439 422 365V850H-23Z"/>
+  <path fill="#cedeff" opacity=".9" filter="url(#fine)" d="M-26 363C74 668 277 434 450 383C214 487 52 698-26 363Z"/>
+  <path fill="url(#lilac)" d="M-39 680C153 574 152 407 459 392V879H-39Z"/>
+  <path fill="#ebbfff" opacity=".62" filter="url(#blur)" d="M5 737C119 495 295 461 437 469C154 523 211 712 5 737Z"/>
+  <path fill="url(#deep)" d="M-15 716C201 643 141 460 441 512V873H-15Z"/>
+  <path fill="url(#vein)" d="M-12 735C221 639 160 496 441 522V880H-12Z"/>
+  <path fill="url(#azure)" opacity=".55" d="M-25 845C211 827 245 542 427 551V875H-25Z"/>
+</svg>

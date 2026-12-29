@@ -1,0 +1,16 @@
+.local/
+output/
+node_modules/
+mobile/runtime/
+.gradle/
+build/
+*.p12
+*.jks
+*.keystore
+*.apk
+*.idsig
+*.log
+*.iconpack.json
+!examples/*.iconpack.json
+.test-*/
+IconStudio-source.zip
